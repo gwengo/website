@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gwen Goins · prototype B, collage</title>
+<meta name="claude:search" content="A personal website homepage prototype designed as a collage specimen board: torn-paper photographs, museum cutouts of shells and plants with no shadows, and an off-centre dark field. It leads with exhibitions and public programs, then studio work and field notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Prototype B: the page as a specimen board, built by the twelve collage rules.
+   Papers are torn, specimens are clean knockouts with no shadow or outline, nothing is tinted,
+   one small thing is made enormous, important things cross seams, seams sit off centre. */
+:root{
+  --ground:#ebe4d2; --slip:#faf6ec; --core:#fdfbf5; --ink:#1b1712; --muted:#5d554a;
+  --field:#191b22; --fieldink:#ece6d8; --link:#2c6e6a;
+  --serif:'Source Serif 4',Georgia,serif; --mono:'IBM Plex Mono','Courier New',monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:18px/1.6 var(--serif);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--link);text-underline-offset:3px}
+.mono{font:12.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+h1,h2,h3{font-weight:600;margin:0;letter-spacing:-.012em}
+h1{font-size:clamp(30px,3.3vw,44px);line-height:1.1;margin:10px 0 16px}
+h2{font-size:clamp(28px,3vw,38px);line-height:1.1;margin-bottom:12px}
+h3{font-size:23px;line-height:1.15;margin:6px 0 6px}
+p{margin:0 0 12px}
+
+/* ---- torn edges: hand-placed points, torn on one or two sides only, white core along the tear ---- */
+.tp{background:var(--core);margin:0}
+.tp img{width:100%;height:100%;object-fit:cover}
+.tA{clip-path:polygon(0 0,100% 0,99% 9%,100% 17%,98.6% 28%,99.6% 39%,98.2% 51%,99.4% 60%,97.9% 72%,99.1% 84%,98.4% 93%,96% 99%,87% 98.2%,76% 99.6%,63% 98.4%,49% 100%,34% 98.6%,21% 99.5%,9% 98.1%,0 99.3%)}
+.tA img{clip-path:polygon(0 0,98.4% 0,97.9% 9%,98.8% 17%,96.9% 28%,98.3% 39%,97.1% 51%,97.6% 60%,96.5% 72%,97.7% 84%,96.6% 92%,94.6% 97.4%,87% 96.9%,76% 97.6%,63% 96.6%,49% 98.4%,34% 97.4%,21% 97.8%,9% 96.8%,0 97.9%)}
+.tB{clip-path:polygon(2% 1.5%,14% 0,27% 1.2%,41% .2%,55% 1.8%,70% .4%,84% 1.4%,100% 0,100% 100%,.8% 100%,0 88%,1.6% 76%,.4% 63%,1.9% 50%,.2% 37%,1.4% 24%,0 12%)}
+.tB img{clip-path:polygon(3.4% 3.2%,14% 1.9%,27% 3%,41% 2.1%,55% 3.4%,70% 2.2%,84% 3.1%,100% 1.8%,100% 100%,2.2% 100%,1.6% 88%,3% 76%,2% 63%,3.4% 50%,1.7% 37%,2.9% 24%,1.5% 12%)}
+.tC{clip-path:polygon(0 0,100% 0,100% 94%,92% 97%,81% 93.5%,70% 99%,58% 95%,47% 100%,33% 94.5%,22% 97.5%,11% 93%,0 96%)}
+.tC img{clip-path:polygon(0 0,100% 0,100% 91.5%,92% 94.6%,81% 91.2%,70% 96.4%,58% 92.8%,47% 97.2%,33% 92.1%,22% 95%,11% 90.8%,0 93.6%)}
+.tD{clip-path:polygon(0 2%,10% .6%,24% 2.4%,38% .3%,52% 1.9%,67% 0,81% 2.2%,99% .8%,98.2% 14%,100% 29%,98.6% 45%,99.7% 61%,98.1% 77%,100% 100%,0 100%)}
+.tD img{clip-path:polygon(0 3.8%,10% 2.5%,24% 4.1%,38% 2.2%,52% 3.7%,67% 1.9%,81% 3.9%,97.4% 2.8%,96.8% 14%,98.3% 29%,97.1% 45%,98.2% 61%,96.7% 77%,98.4% 98%,0 100%)}
+.slip{background:var(--slip);padding:26px 30px 34px}
+.slip.tC{padding-bottom:44px}
+.cut{position:absolute;pointer-events:none;height:auto}   /* knockouts: no shadow, no glow, no outline */
+
+/* ---- nav ---- */
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  max-width:1280px;margin:0 auto;padding:20px 28px 16px}
+.top .name{font:600 20px/1 var(--serif);color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:22px;flex-wrap:wrap}
+.top nav a{font:12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);text-decoration:none}
+.top nav a:hover,.top nav a.here{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px}
+
+/* ---- the hero board ---- */
+.board{position:relative;max-width:1280px;margin:0 auto;height:clamp(660px,60vw,780px);overflow:hidden}
+.field{position:absolute;left:56%;top:0;right:0;bottom:0;background:var(--field);
+  clip-path:polygon(4% 0,100% 0,100% 100%,1.2% 100%,3.8% 90%,.6% 79%,4.4% 66%,1.8% 53%,5% 41%,.8% 27%,3.2% 13%)}
+.board .photo{position:absolute;left:45%;top:7%;width:47%;aspect-ratio:3/2;transform:rotate(-1.6deg)}
+.board .intro{position:absolute;left:3.5%;top:5%;width:46%;z-index:3}
+.links{display:flex;gap:22px;flex-wrap:wrap;font:13px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-top:18px}
+.cap{position:absolute;left:62%;top:73%;color:var(--fieldink);z-index:2;max-width:22%}
+.cap .mono{color:#b9b2a3}
+.hero-shell{left:33%;bottom:-11%;width:31%;z-index:4}
+.hero-fern{right:-3%;bottom:-17%;width:19%;z-index:3}
+.hero-star{left:46.5%;top:2.5%;width:6.5%;z-index:5}
+.hero-mineral{left:86%;top:-3%;width:11%;z-index:3}
+
+/* ---- numbers as catalogue labels ---- */
+.labels{max-width:1280px;margin:0 auto;padding:34px 28px 10px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end}
+.label{background:var(--slip);padding:10px 16px 12px;border-top:2px solid var(--ink)}
+.label b{display:block;font:600 34px/1 var(--serif)}
+.label span{font:12px/1.35 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.label:nth-child(1){flex:1.4}.label:nth-child(2){flex:1}.label:nth-child(3){flex:1.2;margin-bottom:14px}.label:nth-child(4){flex:.8}
+
+/* ---- organizing plates ---- */
+.sec{max-width:1280px;margin:0 auto;padding:60px 28px 20px;position:relative}
+.sec-head{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:end;margin-bottom:28px}
+.plates{display:grid;grid-template-columns:repeat(12,1fr);gap:0 26px;align-items:start}
+.plate{position:relative}
+.plate .tp{aspect-ratio:4/3}
+.plate .slip{position:relative;margin-top:-46px;z-index:2;padding:18px 22px 24px}
+.plate .slip p{font-size:16.5px}
+.p1{grid-column:1 / span 7}
+.p1 .slip{width:78%;margin-left:6%}
+.p2{grid-column:8 / span 5;margin-top:90px}
+.p2 .tp{aspect-ratio:3/4}
+.p2 .slip{width:92%;margin-left:-14%}
+.p3{grid-column:2 / span 5;margin-top:-30px}
+.p3 .slip{width:88%;margin-left:12%}
+.p4{grid-column:7 / span 6;margin-top:40px}
+.p4 .slip{width:80%;margin-left:-6%}
+
+/* ---- studio: a dark field with the seam off centre ---- */
+.studio{background:var(--field);color:var(--fieldink);margin-top:70px;position:relative;
+  clip-path:polygon(0 1.6%,9% .4%,23% 2.2%,38% .9%,51% 2.6%,64% .5%,79% 2%,91% .3%,100% 1.4%,100% 100%,0 100%)}
+.studio a{color:#9fd3c7}
+.studio .mono{color:#b9b2a3}
+.studio-in{max-width:1280px;margin:0 auto;padding:110px 28px 70px;position:relative}
+.oc{display:grid;grid-template-columns:55fr 45fr;gap:0;align-items:start;margin-top:34px}
+.oc-board{position:relative;height:540px}
+.oc-board .lattice{position:absolute;left:0;top:0;width:82%}
+.oc-urchin{left:58%;top:-9%;width:34%;z-index:3}
+.oc-vase{left:9%;top:24%;width:17%;z-index:3}
+.oc-shell{left:34%;top:52%;width:36%;z-index:3}
+.oc-key{left:2%;top:74%;width:22%;z-index:3}
+.oc-text{background:var(--slip);color:var(--ink);margin-top:60px}
+.oc-text a{color:var(--link)}
+.oc-text .mono{color:var(--muted)}
+.drawers{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.drawer{border:1.5px solid #6f6a5f;padding:8px 14px 9px;font:12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.07em}
+.drawer:nth-child(2){margin-top:10px}.drawer:nth-child(4){margin-top:-6px}
+.works{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;margin-top:56px;align-items:start}
+.w1{grid-column:1 / span 5}.w1 .tp{aspect-ratio:4/3}
+.w2{grid-column:6 / span 4;margin-top:70px}.w2 .tp{aspect-ratio:3/4}
+.w3{grid-column:10 / span 3;margin-top:20px}.w3 .tp{aspect-ratio:4/5}
+.works h3{margin-top:12px}.works p{font-size:16px;color:#cfc8b9}
+
+/* ---- fieldwork: index cards ---- */
+.cards{display:grid;grid-template-columns:repeat(12,1fr);gap:0 22px;margin-top:10px}
+.card{background:var(--core) repeating-linear-gradient(transparent 0 27px,#cfdbe3 27px 28px);background-position:0 46px;
+  padding:16px 20px 30px;border-top:3px solid #c97a6b;font-size:16.5px;text-decoration:none;color:var(--ink)}
+.card:nth-child(1){grid-column:1 / span 4}.card:nth-child(2){grid-column:5 / span 5;margin-top:34px}.card:nth-child(3){grid-column:10 / span 3;margin-top:8px}
+.card b{display:block;font-size:20px;line-height:1.2;margin:6px 0}
+
+/* ---- footer: the lower band holds weight ---- */
+footer{background:var(--field);color:var(--fieldink);margin-top:110px;position:relative;
+  clip-path:polygon(0 3%,16% 0,34% 4%,52% 1%,70% 4.5%,86% .5%,100% 3.5%,100% 100%,0 100%)}
+footer .in{max-width:1280px;margin:0 auto;padding:90px 28px 50px;display:grid;grid-template-columns:55fr 45fr;gap:30px;position:relative}
+footer a{color:#9fd3c7}
+.foot-coral{position:absolute;right:2%;top:-170px;width:300px}
+.about-slip{background:var(--slip);color:var(--ink);font-size:16.5px}
+.about-slip a{color:var(--link)}
+
+@media (max-width:860px){
+  .board{height:auto;padding:0 18px 200px}
+  .board .intro,.board .photo,.cap{position:relative;left:auto;top:auto;width:auto;max-width:none}
+  .board .photo{margin:-18px 0 0 8%;transform:rotate(-1.2deg)}
+  .field{left:0;top:62%}
+  .cap{margin:22px 0 0 8%}
+  .hero-shell{left:auto;right:-6%;bottom:-4%;width:58%}
+  .hero-fern{display:none}
+  .hero-star{left:auto;right:6%;top:-1%;width:15%}
+  .hero-mineral{display:none}
+  .sec-head,.oc,footer .in{grid-template-columns:1fr}
+  .plates,.works,.cards{display:flex;flex-direction:column;gap:30px}
+  .p2,.p3,.p4,.w2,.w3,.card{margin-top:0 !important}
+  .plate .slip{width:90% !important;margin-left:5% !important}
+  .oc-board{height:420px}
+  .foot-coral{width:180px;top:-110px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="name" href="#">Gwen Goins</a>
+  <nav>
+    <a class="here" href="#organizing">Organizing</a>
+    <a href="#studio">Studio</a>
+    <a href="#fieldwork">Fieldwork</a>
+    <a href="#">About</a>
+    <a href="#">CV / Contact</a>
+  </nav>
+</header>
+
+<section class="board" aria-label="Introduction">
+  <div class="field"></div>
+  <figure class="tp tB photo"><img src="assets/photos/black-interactive.jpg" alt="A large group from Black Interactive smiling in a green room hung with paper bats and skulls"></figure>
+  <div class="slip tC intro">
+    <p class="mono">cultural organizer &middot; artist &middot; researcher &middot; new york</p>
+    <h1>I organize exhibitions, public programs, and communities where art, technology, and ecology meet.</h1>
+    <p>I co-organize Black Interactive, a community for Black creative technologists, and write its grants. In the studio I make collages and relief prints: a natural history of artificial things.</p>
+    <div class="links"><a href="#organizing">The organizing &rarr;</a><a href="#">Work with me &rarr;</a></div>
+  </div>
+  <div class="cap"><p class="mono">Black Interactive, 2026</p></div>
+  <img class="cut hero-shell" src="assets/cut/shell-02.png" alt="">
+  <img class="cut hero-fern" src="assets/cut/fern-02.png" alt="">
+  <img class="cut hero-star" src="assets/cut/ornament-01.png" alt="">
+  <img class="cut hero-mineral" src="assets/cut/mineral-02.png" alt="">
+</section>
+
+<div class="labels" aria-label="2026 in numbers">
+  <div class="label"><b>547</b><span>ticketed attendees, five Future Legends events</span></div>
+  <div class="label"><b>103</b><span>attendees at BYOD, which I founded</span></div>
+  <div class="label"><b>$5,000</b><span>NYC Tech Week grant, written and won</span></div>
+  <div class="label"><b>9/10</b><span>BYOD recommendation rating</span></div>
+</div>
+
+<section class="sec" id="organizing">
+  <div class="sec-head">
+    <h2>Organizing &amp; curating</h2>
+    <p>Programs, exhibitions, and the people who make them. Proposals, grants, production, and the writing that holds a room together.</p>
+  </div>
+  <div class="plates">
+    <article class="plate p1">
+      <figure class="tp tA"><img src="assets/photos/ecologies-workshop.jpg" alt="A workshop at Black Ecologies on Governors Island"></figure>
+      <div class="slip"><p class="mono">exhibition &amp; public program &middot; 2026</p><h3>Black Ecologies</h3><p>Land, memory, and the more-than-human at the LMCC Arts Center on Governors Island, part of NYU Climate Week. I proposed the theme and co-wrote the curatorial statement.</p></div>
+    </article>
+    <article class="plate p2">
+      <figure class="tp tD"><img src="assets/photos/byod-poster.jpg" alt="The BYOD: Bring Your Own Data poster"></figure>
+      <div class="slip"><p class="mono">public program &middot; June 2026</p><h3>BYOD: Bring Your Own Data</h3><p>A day treating personal data as creative material. Five speakers, four workshops, 103 attendees. I founded it and led production.</p></div>
+    </article>
+    <article class="plate p3">
+      <figure class="tp tC"><img src="assets/photos/fl-group.jpg" alt="Future Legends group photo"></figure>
+      <div class="slip"><p class="mono">exhibition &middot; Nov 2025 to present</p><h3>Future Legends</h3><p>A month at NYU&rsquo;s Clive Davis Gallery in four themes: Excavate, Dream, Remix, Actualize. I wrote the 12-page proposal that started it.</p></div>
+    </article>
+    <article class="plate p4">
+      <div class="slip" style="margin-top:0"><p class="mono">community &middot; NYU ITP / IMA</p><h3>Black Interactive</h3><p>One of three co-organizers. I coordinate exhibitions and public programs, lead the group&rsquo;s grant writing, and act as liaison between universities, institutions, and collaborators.</p><p><a href="#">blackinteractive.art &rarr;</a></p></div>
+    </article>
+  </div>
+</section>
+
+<section class="studio" id="studio">
+  <div class="studio-in">
+    <div class="sec-head">
+      <h2>Studio</h2>
+      <p>My work brings organic forms, technological artifacts, scientific imagery, and personal materials into unexpected relationships, and asks how things gain meaning through the systems that collect, classify, and display them.</p>
+    </div>
+
+    <div class="oc">
+      <div class="oc-board" aria-hidden="true">
+        <img class="lattice" src="assets/cut/panel-02.png" alt="">
+        <img class="cut oc-vase" src="assets/cut/vase-09.png" alt="">
+        <img class="cut oc-shell" src="assets/cut/shell-01.png" alt="">
+        <img class="cut oc-key" src="assets/cut/key-01.png" alt="">
+        <img class="cut oc-urchin" src="assets/cut/urchin-01.png" alt="">
+      </div>
+      <div class="slip tA oc-text">
+        <p class="mono">open publishing &middot; in progress</p>
+        <h3>Open Collage</h3>
+        <p>A free library of public domain cutouts for collage. 97 transparent PNGs from the Met, the Cleveland Museum of Art, the Smithsonian and Wikimedia Commons, every one traced back to the record of the museum that holds it.</p>
+        <p>Open Collage Studio, a browser tool for composing with the library, is in development.</p>
+        <p><a href="https://github.com/gwengo/open-collage">Browse the library &rarr;</a></p>
+      </div>
+    </div>
+
+    <div class="drawers"><span class="drawer">Specimens &amp; systems</span><span class="drawer">Scale &amp; transformation</span><span class="drawer">Digital &amp; material worlds</span><span class="drawer">Personal cosmologies</span></div>
+
+    <div class="works">
+      <a class="w1" href="#" style="text-decoration:none;color:inherit"><figure class="tp tC"><img src="assets/photos/iobt-wreath.jpg" alt="IoBT Catalogue collage"></figure><p class="mono">speculative design</p><h3>IoBT Catalogue</h3><p>A field guide to living things in a near future of biological sensors.</p></a>
+      <a class="w2" href="#" style="text-decoration:none;color:inherit"><figure class="tp tB"><img src="assets/photos/subwave-wall.jpg" alt="SubWave projection in DUMBO"></figure><p class="mono">print &amp; projection</p><h3>SubWave</h3><p>Relief-printed estuary wildlife, moved by the subway.</p></a>
+      <a class="w3" href="#" style="text-decoration:none;color:inherit"><figure class="tp tD"><img src="assets/prints/kingfisher-small.jpg" alt="Relief print of a kingfisher"></figure><p class="mono">printmaking</p><h3>Relief prints</h3><p>Fifteen prints of birds, water, and plants.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="fieldwork">
+  <div class="sec-head"><h2>Fieldwork</h2><p>Observations, experiments, references, and fragments of research.</p></div>
+  <div class="cards">
+    <a class="card" href="#"><span class="mono">November 2026</span><b>Digital field notes: DreamBank</b></a>
+    <a class="card" href="#"><span class="mono">October 2026</span><b>Ethnographic field notes</b></a>
+    <a class="card" href="#"><span class="mono">ongoing</span><b>Substack</b></a>
+  </div>
+</section>
+
+<footer>
+  <img class="cut foot-coral" src="assets/cut/coral-01.png" alt="">
+  <div class="in">
+    <div class="slip tD about-slip">
+      <p class="mono">about</p>
+      <p>M.P.S. candidate at NYU&rsquo;s Interactive Telecommunications Program. Before that, four years at Amazon Web Services in product operations, coordinating launches and organizational change across global teams.</p>
+      <p><a href="#">About &amp; CV &rarr;</a></p>
+    </div>
+    <div>
+      <p class="mono" style="color:#b9b2a3">elsewhere</p>
+      <p><a href="#">Instagram</a> &middot; <a href="#">Substack</a> &middot; <a href="#">LinkedIn</a> &middot; <a href="#">Black Interactive</a></p>
+      <p style="color:#b9b2a3;font-size:15px">gwen goins &middot; new york</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

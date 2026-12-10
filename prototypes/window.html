@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gwen Goins · prototype C, window</title>
+<meta name="claude:search" content="A personal website homepage prototype mixing retro desktop windows with collage: a dusk-sky gradient, pixel title bars, and museum cutouts that escape across window frames. It leads with organizing work, then a file-browser view of a cutout library.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* Prototype C: a dream field (one continuous sky) with early-web windows as the rational system,
+   and tender specimens that sit in them and slip out across their frames. Rule 2: early web is a
+   treatment that can cross any mode. The pixel art stays; the cutouts keep their own colour. */
+:root{
+  --chrome:#d8d2de; --face:#f5f3fa; --ink:#14122e; --muted:#4f4a6b; --bar:#3430c8; --bar2:#7c76ea;
+  --gold:#ffd36b; --link:#2a3fb8;
+  --px:'VT323','Courier New',monospace; --serif:'Source Serif 4',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:18px/1.55 var(--serif);overflow-x:hidden;
+  background:linear-gradient(180deg,#120f3a 0%,#2a2675 22%,#5a58b8 48%,#a7a4e2 72%,#efcfc4 100%) fixed}
+img{display:block;max-width:100%}
+a{color:var(--link);text-underline-offset:3px}
+p{margin:0 0 12px}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(30px,3.2vw,42px);line-height:1.1;margin:4px 0 14px}
+h2{font:400 34px/1 var(--px);color:#fff;text-shadow:2px 2px 0 var(--bar);margin:0 0 18px}
+h3{font-size:21px;line-height:1.2;margin:2px 0 6px}
+.px{font:18px/1 var(--px);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+
+/* windows */
+.win{background:var(--chrome);border:3px outset #fff;position:relative}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:8px;
+  background:linear-gradient(90deg,var(--bar),var(--bar2));color:#fff;font:19px/1 var(--px);padding:4px 6px 4px 8px;letter-spacing:.03em}
+.tb i{font-style:normal;display:flex;gap:3px}
+.tb i b{display:inline-grid;place-items:center;width:19px;height:17px;background:var(--chrome);color:var(--ink);border:2px outset #fff;font:15px/1 var(--px)}
+.wb{background:var(--face);margin:3px;border:2px inset #fff;padding:20px 22px}
+.cut{position:absolute;pointer-events:none;height:auto;z-index:6}   /* knockouts: no shadow, glow or outline */
+
+/* top bar like a taskbar */
+.task{position:sticky;top:0;z-index:20;background:var(--chrome);border-bottom:3px outset #fff;display:flex;align-items:center;gap:6px;padding:5px 10px;flex-wrap:wrap}
+.task .start{font:20px/1 var(--px);background:var(--chrome);border:2px outset #fff;padding:4px 10px;color:var(--ink);text-decoration:none;font-weight:700}
+.task a.t{font:19px/1 var(--px);color:var(--ink);text-decoration:none;border:2px outset #fff;padding:4px 10px;background:var(--chrome)}
+.task a.t.here{border-style:inset;background:#ebe7f0}
+.task .clock{margin-left:auto;font:19px/1 var(--px);border:2px inset #fff;padding:4px 10px}
+
+.page{max-width:1240px;margin:0 auto;padding:46px 26px 60px}
+
+/* hero: text window at 55, picture window at 45, overlapping, the moon leaving the screen */
+.hero{position:relative;display:grid;grid-template-columns:55fr 45fr;align-items:start;min-height:560px}
+.hero .w-text{z-index:2;margin-top:40px}
+.hero .w-pic{margin-left:-40px;z-index:1}
+.hero .w-pic .wb{padding:0;background:#000}
+.hero .w-pic img.gif{width:100%;image-rendering:pixelated}
+.hero-moon{right:-2%;top:-30px;width:150px}
+.hero-star{left:45.5%;top:18px;width:66px}
+.hero-moth{left:58%;bottom:-24px;width:96px;image-rendering:pixelated}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{font:20px/1 var(--px);text-transform:uppercase;color:var(--ink);background:var(--chrome);border:3px outset #fff;padding:7px 12px;text-decoration:none}
+.btn.go{background:var(--gold)}
+.btn:hover{border-style:inset}
+
+/* properties dialog for the numbers */
+.props{width:min(620px,100%);margin:-60px 0 0 auto;position:relative;z-index:3}
+.props table{width:100%;border-collapse:collapse;font-size:16px}
+.props td{padding:7px 6px;border-bottom:1px dotted #b7b1c6;vertical-align:baseline}
+.props td:first-child{font:30px/1 var(--px);color:var(--bar);width:110px}
+
+/* organizing: tiled windows of different sizes that overlap */
+.tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:0;align-items:start;margin-top:10px}
+.tiles .win .wb{padding:0}
+.tiles .shot img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.tiles .txt{padding:14px 18px 16px;font-size:16.5px}
+.o1{grid-column:1 / span 7;grid-row:1;z-index:1}
+.o2{grid-column:7 / span 5;grid-row:1;margin-top:90px;margin-left:30px;z-index:2}
+.o2 .shot img{aspect-ratio:4/5}
+.o3{grid-column:2 / span 5;grid-row:2;margin-top:-60px;z-index:3}
+.o4{grid-column:6 / span 6;grid-row:2;margin-top:40px;margin-left:20px;z-index:2}
+
+/* studio: open-collage as an explorer window that things escape from */
+.studio{position:relative;margin-top:90px}
+.explorer{width:66%;position:relative;z-index:1}
+.explorer .addr{display:flex;gap:6px;align-items:center;font:18px/1 var(--px);padding:6px 8px}
+.explorer .addr span{flex:1;background:#fff;border:2px inset #fff;padding:4px 8px}
+.icons{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 10px;padding:22px 18px;background:#fff;margin:0 3px 3px;border:2px inset #fff;min-height:300px}
+.icon{text-align:center;font:16px/1.05 var(--px);word-break:break-all;color:var(--ink)}
+.icon img{height:100px;width:100%;object-fit:contain;margin-bottom:6px}
+.icon.sel span{background:var(--bar);color:#fff;outline:1px dotted #fff}
+.oc-text{position:absolute;right:0;top:120px;width:42%;z-index:3}
+.esc-urchin{left:58%;top:-70px;width:170px}
+.esc-jar{left:-34px;bottom:-60px;width:130px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tags span{font:17px/1 var(--px);border:2px outset #fff;background:var(--chrome);padding:4px 8px}
+
+.works{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;margin-top:110px;align-items:start}
+.works .win{text-decoration:none;color:var(--ink);display:block}
+.works .wb{padding:0}
+.works img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.works .txt{padding:12px 16px 14px;font-size:16px}
+.k1{grid-column:1 / span 5}.k2{grid-column:6 / span 4;margin-top:50px}.k3{grid-column:10 / span 3;margin-top:-10px}
+.k3 img{aspect-ratio:4/5}
+
+.bottom{display:grid;grid-template-columns:55fr 45fr;gap:26px;margin-top:90px;align-items:start}
+.notepad .wb{font:20px/1.35 var(--px);white-space:normal}
+.notepad ul{list-style:none;margin:0;padding:0}
+.notepad li{margin-bottom:6px}
+.notepad li span{color:var(--muted)}
+.frames{display:flex;gap:14px;margin-top:20px}
+.frames .win{width:120px}
+.frames .wb{padding:0;background:#000}
+.frames img{image-rendering:pixelated;width:100%}
+footer{font:19px/1.4 var(--px);color:#2a2650;text-align:center;padding:40px 0 10px}
+
+@media (max-width:860px){
+  .hero,.bottom{grid-template-columns:1fr;min-height:0}
+  .hero .w-pic{margin:-20px 0 0 30px}
+  .hero-moon{width:110px;top:auto;bottom:-40px;right:-10px}
+  .hero-star{left:auto;right:30px;top:0}
+  .hero-moth{display:none}
+  .props{margin:30px 0 0}
+  .tiles,.works{display:flex;flex-direction:column;gap:24px}
+  .o2,.o3,.o4,.k2,.k3{margin-top:0}
+  .explorer{width:100%}
+  .oc-text{position:relative;width:92%;top:auto;margin:-30px 0 0 8%}
+  .icons{grid-template-columns:repeat(3,1fr)}
+  .esc-urchin{width:120px;left:auto;right:0;top:-60px}
+}
+</style>
+</head>
+<body>
+
+<div class="task">
+  <a class="start" href="#">&#10022; Gwen Goins</a>
+  <a class="t here" href="#organizing">Organizing</a>
+  <a class="t" href="#studio">Studio</a>
+  <a class="t" href="#fieldwork">Fieldwork</a>
+  <a class="t" href="#">About</a>
+  <a class="t" href="#">CV / Contact</a>
+  <span class="clock">new york</span>
+</div>
+
+<div class="page">
+
+  <section class="hero" aria-label="Introduction">
+    <div class="win w-text">
+      <div class="tb"><span>welcome.txt</span><i><b>_</b><b>&#9633;</b><b>&times;</b></i></div>
+      <div class="wb">
+        <p class="px">cultural organizer &middot; artist &middot; researcher</p>
+        <h1>I organize exhibitions, public programs, and communities where art, technology, and ecology meet.</h1>
+        <p>I co-organize Black Interactive, a community for Black creative technologists in New York, and write its grants. In the studio I make collages and relief prints: a natural history of artificial things.</p>
+        <div class="links"><a class="btn go" href="#organizing">See the organizing</a><a class="btn" href="#">Work with me</a></div>
+      </div>
+    </div>
+    <div class="win w-pic">
+      <div class="tb"><span>moon.gif</span><i><b>_</b><b>&#9633;</b><b>&times;</b></i></div>
+      <div class="wb"><img class="gif" src="assets/pixel/hero.gif" alt="animated pixel window: a moon over water"></div>
+    </div>
+    <img class="cut hero-moon" src="assets/cut/jar-04.png" alt="">
+    <img class="cut hero-star" src="assets/cut/ornament-01.png" alt="">
+  </section>
+
+  <div class="win props">
+    <div class="tb"><span>2026 &mdash; properties</span><i><b>?</b><b>&times;</b></i></div>
+    <div class="wb">
+      <table>
+        <tr><td>547</td><td>ticketed attendees across five Future Legends events</td></tr>
+        <tr><td>103</td><td>attendees at BYOD, a day I founded and produced</td></tr>
+        <tr><td>$5,000</td><td>NYC Tech Week grant I wrote and won</td></tr>
+        <tr><td>9/10</td><td>BYOD attendee recommendation rating</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <section id="organizing" style="margin-top:80px">
+    <h2>Organizing &amp; curating</h2>
+    <div class="tiles">
+      <a class="win o1" href="#" style="text-decoration:none;color:inherit">
+        <div class="tb"><span>black-interactive.jpg</span><i><b>_</b><b>&#9633;</b><b>&times;</b></i></div>
+        <div class="wb"><div class="shot"><img src="assets/photos/black-interactive.jpg" alt="A large group from Black Interactive smiling in a green room hung with paper bats"></div>
+          <div class="txt"><p class="px">community &middot; NYU ITP / IMA</p><h3>Black Interactive</h3><p>One of three co-organizers. Exhibitions and public programs, lead grant writer, liaison between universities, institutions, and collaborators.</p></div></div>
+      </a>
+      <a class="win o2" href="#" style="text-decoration:none;color:inherit">
+        <div class="tb"><span>byod.jpg</span><i><b>_</b><b>&#9633;</b><b>&times;</b></i></div>
+        <div class="wb"><div class="shot"><img src="assets/photos/byod-poster.jpg" alt="The BYOD: Bring Your Own Data poster"></div>
+          <div class="txt"><p class="px">public program &middot; June 2026</p><h3>BYOD: Bring Your Own Data</h3><p>Personal data as creative material. Five speakers, four workshops, 103 attendees. Founded and produced.</p></div></div>
+      </a>
+      <a class="win o3" href="#" style="text-decoration:none;color:inherit">
+        <div class="tb"><span>black-ecologies.jpg</span><i><b>_</b><b>&#9633;</b><b>&times;</b></i></div>
+        <div class="wb"><div class="shot"><img src="assets/photos/ecologies-workshop.jpg" alt="A workshop at Black Ecologies"></div>
+          <div class="txt"><p class="px">exhibition &middot; 2026</p><h3>Black Ecologies</h3><p>Governors Island, NYU Climate Week. I proposed the theme and co-wrote the curatorial statement.</p></div></div>
+      </a>
+      <a class="win o4" href="#" style="text-decoration:none;color:inherit">
+        <div class="tb"><span>future-legends.jpg</span><i><b>_</b><b>&#9633;</b><b>&times;</b></i></div>
+        <div class="wb"><div class="shot"><img src="assets/photos/fl-group.jpg" alt="Future Legends group photo"></div>
+          <div class="txt"><p class="px">exhibition &middot; Nov 2025 to present</p><h3>Future Legends</h3><p>Clive Davis Gallery, in four themes: Excavate, Dream, Remix, Actualize. I wrote the 12-page proposal that started it.</p></div></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="studio" id="studio">
+    <h2>Studio</h2>
+    <div class="win explorer">
+      <div class="tb"><span>open-collage</span><i><b>_</b><b>&#9633;</b><b>&times;</b></i></div>
+      <div class="addr">Address <span>github.com/gwengo/open-collage/open/</span></div>
+      <div class="icons">
+        <div class="icon"><img src="assets/cut/shell-02.png" alt=""><span>photograph-shell-02.png</span></div>
+        <div class="icon"><img src="assets/cut/fern-02.png" alt=""><span>photograph-fern-02.png</span></div>
+        <div class="icon sel"><img src="assets/cut/vase-09.png" alt=""><span>photograph-vase-09.png</span></div>
+        <div class="icon"><img src="assets/cut/natural-history-orchid-01.png" alt=""><span>natural-history-orchid-01.png</span></div>
+        <div class="icon"><img src="assets/cut/mineral-02.png" alt=""><span>photograph-mineral-02.png</span></div>
+        <div class="icon"><img src="assets/cut/coral-01.png" alt=""><span>photograph-coral-01.png</span></div>
+        <div class="icon"><img src="assets/cut/seedhead-01.png" alt=""><span>photograph-seedhead-01.png</span></div>
+        <div class="icon"><img src="assets/cut/engraving-flower-01.png" alt=""><span>engraving-flower-01.png</span></div>
+        <div class="icon"><img src="assets/cut/key-01.png" alt=""><span>photograph-key-01.png</span></div>
+        <div class="icon"><img src="assets/cut/shell-01.png" alt=""><span>photograph-shell-01.png</span></div>
+      </div>
+      <img class="cut esc-urchin" src="assets/cut/urchin-01.png" alt="">
+    </div>
+    <div class="win oc-text">
+      <div class="tb"><span>readme.txt</span><i><b>_</b><b>&#9633;</b><b>&times;</b></i></div>
+      <div class="wb">
+        <p class="px">open publishing &middot; in progress</p>
+        <h3>Open Collage</h3>
+        <p>A free library of public domain cutouts for collage: 97 transparent PNGs from the Met, Cleveland, the Smithsonian and Wikimedia Commons, every one traced back to its museum record.</p>
+        <p>Open Collage Studio, a browser tool for composing with the library, is in development.</p>
+        <p><a href="https://github.com/gwengo/open-collage">Browse the library &rarr;</a></p>
+      </div>
+    </div>
+
+    <div class="tags" style="margin-top:34px"><span>specimens &amp; systems</span><span>scale &amp; transformation</span><span>digital &amp; material worlds</span><span>personal cosmologies</span></div>
+
+    <div class="works">
+      <a class="win k1" href="#"><div class="tb"><span>iobt-catalogue</span><i><b>&times;</b></i></div><div class="wb"><img src="assets/photos/iobt-wreath.jpg" alt="IoBT Catalogue collage"><div class="txt"><p class="px">speculative design</p><h3>IoBT Catalogue</h3><p>A field guide to living things in a near future of biological sensors.</p></div></div></a>
+      <a class="win k2" href="#"><div class="tb"><span>subwave</span><i><b>&times;</b></i></div><div class="wb"><img src="assets/photos/subwave-wall.jpg" alt="SubWave projection in DUMBO"><div class="txt"><p class="px">print &amp; projection</p><h3>SubWave</h3><p>Relief-printed estuary wildlife, moved by the subway.</p></div></div></a>
+      <a class="win k3" href="#"><div class="tb"><span>prints</span><i><b>&times;</b></i></div><div class="wb"><img src="assets/prints/kingfisher-small.jpg" alt="Relief print of a kingfisher"><div class="txt"><p class="px">printmaking</p><h3>Relief prints</h3><p>Fifteen prints of birds, water, and plants.</p></div></div></a>
+    </div>
+  </section>
+
+  <div class="bottom">
+    <section class="win notepad" id="fieldwork">
+      <div class="tb"><span>fieldwork.txt &mdash; Notepad</span><i><b>_</b><b>&#9633;</b><b>&times;</b></i></div>
+      <div class="wb">
+        <ul>
+          <li><a href="#">Digital field notes: DreamBank</a> <span>nov 2026</span></li>
+          <li><a href="#">Ethnographic field notes</a> <span>oct 2026</span></li>
+          <li><a href="#">Substack</a></li>
+        </ul>
+      </div>
+    </section>
+    <div>
+      <div class="win">
+        <div class="tb"><span>about.txt</span><i><b>&times;</b></i></div>
+        <div class="wb" style="font-size:16.5px"><p>M.P.S. candidate at NYU ITP. Before that, four years at AWS in product operations, coordinating launches and organizational change across global teams.</p><a class="btn" href="#">About &amp; CV</a></div>
+      </div>
+      <div class="frames">
+        <div class="win"><div class="wb"><img src="assets/pixel/winter.gif" alt="a pixel cardinal on a snowy branch"></div></div>
+        <div class="win"><div class="wb"><img src="assets/pixel/owl.gif" alt="a pixel owl"></div></div>
+        <div class="win"><div class="wb"><img src="assets/pixel/locket.gif" alt="a pixel locket"></div></div>
+        <div class="win"><div class="wb"><img src="assets/pixel/moth.gif" alt="a pixel moth"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>instagram &middot; substack &middot; linkedin &middot; black interactive &middot; gwen goins, new york</footer>
+</div>
+</body>
+</html>
